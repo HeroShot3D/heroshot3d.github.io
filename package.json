@@ -1,0 +1,17 @@
+{
+  "name": "portfolio-website-built",
+  "version": "1.0.0",
+  "description": "",
+  "scripts": {
+    "shot": "node screenshot.mjs",
+    "shot:mobile": "node screenshot.mjs index.html 390",
+    "shot:all": "node screenshot.mjs index.html 1440 --sections && node screenshot.mjs index.html 390"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "devDependencies": {
+    "puppeteer": "^25.17.0"
+  }
+}
