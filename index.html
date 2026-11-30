@@ -246,6 +246,10 @@
     .span-2 { grid-column: span 2; aspect-ratio: 16 / 9; }
     .tall { grid-row: span 2; }
     .square { aspect-ratio: 1 / 1; }
+    .wide-169 { aspect-ratio: 16 / 9; }
+    .full { grid-column: 1 / -1; aspect-ratio: 2 / 1; }
+    .full img { object-position: 50% 62%; }
+    .tall img { position: absolute; inset: 0; }
     .stack { display: grid; grid-template-rows: 1fr 1fr; gap: 20px; }
     .stack .card img { position: absolute; inset: 0; }
 
@@ -376,7 +380,9 @@
       .strip-item + .strip-item { border-left: 0; border-top: 1px solid var(--border-2); padding-top: 24px; }
       .section { padding-block: 80px; }
       .grid { grid-template-columns: 1fr; gap: 12px; }
-      .span-2, .tall { grid-column: auto; grid-row: auto; }
+      .span-2, .tall, .full { grid-column: auto; grid-row: auto; }
+      .full { aspect-ratio: 16 / 9; }
+      .full img { object-position: center; }
       .tall { aspect-ratio: 9 / 14; }
       .stack { grid-template-rows: none; gap: 12px; }
       .stack .card { aspect-ratio: 16 / 9; }
@@ -455,8 +461,14 @@
 
         <div class="grid">
           <figure class="card span-2 reveal">
-            <img src="media/serum.webp" alt="Dark glass serum bottle on a gold dish in soft morning light" loading="lazy" width="1920" height="1080">
-            <figcaption class="caption"><span>Cosmetics</span><b>Estée Lauder Campaign</b></figcaption>
+            <video id="estee" data-autoplay muted loop playsinline preload="metadata" poster="media/estee-animation-poster.webp" aria-label="3D animation of a serum bottle, a golden vitamin C drop and skin layers">
+              <source src="media/estee-animation.mp4" type="video/mp4">
+            </video>
+            <button class="sound" type="button" aria-pressed="false" aria-label="Turn sound on" data-sound-for="estee">
+              <svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="m22 9-6 6M16 9l6 6"/></svg>
+              <svg class="on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>
+            </button>
+            <figcaption class="caption"><span>Cosmetics</span><b>Estée Lauder Animation</b></figcaption>
           </figure>
 
           <figure class="card tall reveal" data-delay="1">
@@ -483,20 +495,29 @@
           </figure>
 
           <figure class="card span-2 reveal">
+            <img src="media/serum.webp" alt="Dark glass serum bottle on a gold dish in soft morning light" loading="lazy" width="1920" height="1080">
+            <figcaption class="caption"><span>Cosmetics</span><b>Estée Lauder Campaign</b></figcaption>
+          </figure>
+
+          <figure class="card tall reveal" data-delay="1">
+            <img src="media/ice-can.webp" alt="Close-up of a frosty black drink can falling through ice cubes" loading="lazy" width="1080" height="1920">
+            <figcaption class="caption"><span>Beverage &middot; Coming soon</span><b>Ice Can Close-up</b></figcaption>
+          </figure>
+
+          <figure class="card wide-169 reveal">
+            <img src="media/vitamin-c.webp" alt="Golden vitamin C drop full of tiny bubbles" loading="lazy" width="1920" height="1080">
+            <figcaption class="caption"><span>Beauty</span><b>TV Medical</b></figcaption>
+          </figure>
+
+          <figure class="card wide-169 reveal" data-delay="1">
+            <img src="media/skin-layer.webp" alt="Close-up of skin layers with a smooth protective layer on top" loading="lazy" width="1920" height="1080">
+            <figcaption class="caption"><span>Medical</span><b>Skin Commercial</b></figcaption>
+          </figure>
+
+          <figure class="card full reveal">
             <img src="media/lancaster.webp" alt="Gold jar of face cream on a soft grey background" loading="lazy" width="1920" height="1080">
             <figcaption class="caption"><span>Beauty</span><b>Lancaster Serum</b></figcaption>
           </figure>
-
-          <div class="stack">
-            <figure class="card reveal" data-delay="1">
-              <img src="media/vitamin-c.webp" alt="Golden vitamin C drop full of tiny bubbles" loading="lazy" width="1920" height="1080">
-              <figcaption class="caption"><span>Beauty</span><b>TV Medical</b></figcaption>
-            </figure>
-            <figure class="card reveal" data-delay="2">
-              <img src="media/skin-layer.webp" alt="Close-up of skin layers with a smooth protective layer on top" loading="lazy" width="1920" height="1080">
-              <figcaption class="caption"><span>Medical</span><b>Skin Commercial</b></figcaption>
-            </figure>
-          </div>
         </div>
       </div>
     </section>
